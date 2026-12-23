@@ -1,4 +1,4 @@
-# CellLoom（芯织）V3.7 零基础新手教程：对比传统软件，10 分钟轻松上手
+# CellLoom（芯织）V3.7.2 零基础新手教程：对比传统软件，10 分钟轻松上手
 
 > **写给第一次打开 CellLoom 的老师、师兄师姐和同学**：
 > 这份教程不讲代码、不堆术语。你会看到**“以前用蓝电 / 新威 / Excel / ZView / OriginPro / Illustrator 怎么做”**，以及**“现在在 CellLoom 里点哪几下就能搞定”**——从零到导出能直接放进组会 PPT 或拖进 Origin/AI 精修的图和表。
@@ -50,9 +50,9 @@
    ```bash
    shasum -a 256 CellLoom-macOS-arm64.tar.gz       # 对照 SHA256SUMS.txt
    tar -xzf CellLoom-macOS-arm64.tar.gz
-   xattr -dr com.apple.quarantine CellLoom-V3.7.1  # 因未做 Apple 公证签名，首次清除一次隔离属性
+   xattr -dr com.apple.quarantine CellLoom-V3.7.2  # 因未做 Apple 公证签名，首次清除一次隔离属性
    ```
-2. 进入解压出来的 `CellLoom-V3.7.1` 文件夹，双击 **`CellLoom.command`** 启动并保持终端窗口打开。
+2. 进入解压出来的 `CellLoom-V3.7.2` 文件夹，双击 **`CellLoom.command`** 启动并保持终端窗口打开。
 3. **退出**：在终端按 `Ctrl+C`，或双击 **`CellLoom-Stop.command`** 输入 `Y` 安全退出。
 
 ### 2.3 数据安全与旧版升级
@@ -136,18 +136,18 @@
 - **以前**：把电流-时间数据拆成 `B, D, F, H...` 列分别画点，再手动取尾部稳态点线性拟合，然后去 Excel 用 `L / (R * S)` 算电导率（经常忘记除零保护冒出 `#DIV/0!`）。
 - **现在**：
   1. 点左侧 **「科研绘图 · 导入表格」** → 图型选 **「阶跃响应 + 稳态电流线性拟合」**。
-  2. 上传含 `sample,time_h,current_mA,voltage_mV` 的 UTF-8 CSV/TSV。
-  3. 在右侧填入 **片厚 (mm)** 和 **模具直径 (mm)**——预览图底部标题立即标出 `R`、`σ (mS/cm)`、`R²`，左侧下方自动生成干净汇总表，点 **「导出 Origin 表 (.xlsx)」** 直接保存。
+  2. 上传含 `sample,time_h,current_mA,voltage_mV` 的 UTF-8 CSV/TSV，**或者直接点「一键载入示例表」/「下载 CSV 模板」/「粘贴 Excel」（支持 Ctrl+C 直接粘贴）**。
+  3. 在右侧填入 **片厚 (mm)** 和 **模具直径 (mm)**——预览图底部标题立即标出 `R`、`σ (mS/cm)`、`R²`，左侧下方自动生成干净汇总表，支持 **「复制表格」**（直贴 Excel/PPT）或 **「导出 Origin 表 (.xlsx)」**。
 - 同样的，在「2 智能分析台 → 固态动力学 / 软包」里还内置了 **DC 极化、ESW、GITT（`log₁₀ D` vs `E_eq` 诊断表）、CV 动力学（b 值 & Dunn NNLS 非负约束）、分段 Arrhenius、软包 N/P 与原位压力** 6 大工具。
 
 ### 场景 7：XRD / 拉曼 / FT-IR / UV-Vis 谱图处理与矢量导出
 - 打开「2 智能分析台 → 通用谱学 (XRD/Raman)」（没建课题时也可从欢迎页或 `Ctrl+K` 搜 `XRD` 直接打开）。
-- 批量拖入 `.xy / .txt / .csv`（或先点内置 NCM811 示例），实时开关 **ALS 自动去基线**、切换归一化、拖动 **瀑布偏移**，查看自动寻峰与相对基准谱偏移 `Δx`。
-- 直接点右上角 **「导出 Origin 表 (.xlsx)」** 或 **「出版级矢量图」**（支持 SVG / PDF / 600 DPI TIFF）。
+- 批量拖入 `.xy / .txt / .csv`（支持直接拖拽到页面空白处或图表区，也可先点内置 NCM811 示例），实时开关 **ALS 自动去基线**、切换归一化、拖动 **瀑布偏移**，查看自动寻峰与相对基准谱偏移 `Δx`。
+- 右上角支持 **「导出 Origin 表 (.xlsx)」** 或 **「出版级矢量图」**（支持 SVG / PDF / 600 DPI TIFF），峰位移表右上角支持一键 **「复制表格」** 直贴 PPT/Excel。
 
 ### 场景 8：投顶刊二次精修的 2 条「零阻力」黄金路线
 - **路线 A（套课题组现成 Origin `.otp` 模板）**：
-  1. 在「4 一键交付」保持勾选 **「Origin 直导纯净模式」**，导出 `cellloom_full_origin_*.xlsx`（第 1 列就是 X 数据，**没有空白 A 列**）。
+  1. 在「4 一键交付」保持勾选 **「Origin 直导纯净模式」**（开关会自动记住，并同步作用于全站所有「Origin 表」按钮，EIS 拟合后导出还会自动带上拟合曲线列），导出 `cellloom_full_origin_*.xlsx`（第 1 列就是 X 数据，**没有空白 A 列**）。
   2. 拖进 OriginPro，右键给多曲线工作表的后续 X 列标记 `Set As X`（`EIS` 表里已经附带了 `Fit Z'` / `Fit -Z''` 拟合列），直接套模板即可。
 - **路线 B（直接进 Adobe Illustrator 精修拼图）**：
   1. 在任何图件点「顶刊图」→ 格式选 **`SVG`**（保持勾选「SVG 文字保留可编辑」）或 **`PDF`**（推荐双栏 `17.5 cm` / 单栏 `8.3 cm`、Nature / ACS / Wiley 配色）。
@@ -164,7 +164,7 @@
 3. **Mac 版能直接读蓝电 `.cex` 吗？**
    不能。蓝电 `.cex` 直读依赖蓝电官方 Windows 闭源组件 `LANDCex_x64.dll` 与 `LANHE.sys`。Mac 用户或未装 LANDdt 的电脑，请先从 LANDdt 导出 CSV / Excel 再导入（新威 `.nda/.ndax`、CHI、BioLogic、VersaStudio、ZPlot、Gamry 等在 Mac 上均可直接读取）。
 4. **Mac 首次双击 `CellLoom.command` 提示“无法验证开发者”或“已损坏”？**
-   本开源免安装包未做 Apple 开发者公证签名。只需在「终端」执行一次：`xattr -dr com.apple.quarantine CellLoom-V3.7.1`，之后即可正常双击启动。
+   本开源免安装包未做 Apple 开发者公证签名。只需在「终端」执行一次：`xattr -dr com.apple.quarantine CellLoom-V3.7.2`，之后即可正常双击启动。
 5. **想把课题发给导师/师兄复现怎么办？**
    在「4 一键交付」导出 **`.cellloom.zip`**（完整保留配方、自定义编号、别名、备注、统计范围开关与原始文件；**不含** SEM/TEM/PDF 电芯附件，附件需另行复制）。
 6. **使用联网 AI 会泄密吗？**
