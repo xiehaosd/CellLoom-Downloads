@@ -4,17 +4,27 @@
 
 ## 1. 下载、核对、启动与退出
 
-[点击下载 Windows x64 绿色包（V3.6.0）](https://github.com/xiehaosd/CellLoom-Downloads/releases/latest/download/CellLoom-Win64.zip)。如果打开的是[发布页](https://github.com/xiehaosd/CellLoom-Downloads/releases/latest)，请展开 Assets，选择 `CellLoom-Win64.zip` 与 `SHA256SUMS.txt`。
+- **Windows x64**：[CellLoom-Win64.zip](https://github.com/xiehaosd/CellLoom-Downloads/releases/latest/download/CellLoom-Win64.zip)（`138.28 MiB`）
+- **macOS Apple Silicon（M1/M2/M3/M4）**：[CellLoom-macOS-arm64.tar.gz](https://github.com/xiehaosd/CellLoom-Downloads/releases/latest/download/CellLoom-macOS-arm64.tar.gz)（`135.01 MiB`）
+- **macOS Intel（x86_64）**：[CellLoom-macOS-x86_64.tar.gz](https://github.com/xiehaosd/CellLoom-Downloads/releases/latest/download/CellLoom-macOS-x86_64.tar.gz)（`144.51 MiB`）
 
-核对文件时，在下载目录打开 PowerShell，运行以下命令，将输出的哈希值与同一发布页的 `SHA256SUMS.txt` 对照。若不一致，请勿运行。
+也可前往[发布页](https://github.com/xiehaosd/CellLoom-Downloads/releases/latest)展开 Assets 下载对应压缩包与 `SHA256SUMS.txt`。核对哈希不一致时请勿运行。
 
+**Windows 启动与退出**：
 ```powershell
 Get-FileHash .\CellLoom-Win64.zip -Algorithm SHA256
 ```
+右键「全部解压」到可写短路径（例如 `D:\CellLoom`），双击 **`CellLoom.bat`** 启动并保持控制台窗口打开。退出时按 `Ctrl+C` 或双击 **`CellLoom-Stop.bat`** 输入 `Y` 安全退出。
 
-右键「全部解压」到可写短路径（例如 `D:\CellLoom`），双击解压后的 **`CellLoom.bat`**。首次启动可能需要数十秒。程序在本机启动服务并用浏览器打开工作台，无需另装 Python、Node.js 或数据库。请保留控制台窗口。默认端口 `8765` 若已占用，程序会自动选择空闲端口（也可通过 `CELLLOOM_PORT` 指定），请以控制台显示的网址为准。
+**macOS 启动与退出**：
+```bash
+shasum -a 256 CellLoom-macOS-*.tar.gz
+tar -xzf CellLoom-macOS-arm64.tar.gz   # Intel 改为 x86_64
+xattr -dr com.apple.quarantine CellLoom-V3.6.0
+```
+进入 `CellLoom-V3.6.0` 双击 **`CellLoom.command`** 启动（因未做 Apple 公证签名，上面 `xattr` 命令仅需首次执行一次）。退出时按 `Ctrl+C` 或双击 **`CellLoom-Stop.command`** 输入 `Y` 安全退出。
 
-退出时可在控制台按 `Ctrl+C`，或双击同目录的 **`CellLoom-Stop.bat`** 输入 `Y` 安全退出（仅作用于当前目录启动的独立实例，不会强杀其他进程）。
+程序在本机启动服务并用浏览器打开工作台，无需另装 Python、Node.js 或数据库。默认端口 `8765` 若已占用，会自动选择空闲端口（也可通过 `CELLLOOM_PORT` 指定），请以控制台显示的网址为准。macOS 支持除蓝电原生 `.cex` 直读（依赖 Windows 闭源组件）外的全部功能。
 
 ## 2. 用内置示例完成第一次分析
 
