@@ -1,12 +1,12 @@
-# CellLoom V3.6.0 新手操作指南
+# CellLoom V3.7.0 新手操作指南
 
 第一次试用的目标是用示例课题完成循环/阻抗/对称电池查看、找到一个异常数据点并回查原始记录，再导出一份 Origin 多表工作簿与一张科研组图。
 
 ## 1. 下载、核对、启动与退出
 
-- **Windows x64**：[CellLoom-Win64.zip](https://github.com/xiehaosd/CellLoom-Downloads/releases/latest/download/CellLoom-Win64.zip)（`138.28 MiB`）
-- **macOS Apple Silicon（M1/M2/M3/M4）**：[CellLoom-macOS-arm64.tar.gz](https://github.com/xiehaosd/CellLoom-Downloads/releases/latest/download/CellLoom-macOS-arm64.tar.gz)（`135.01 MiB`）
-- **macOS Intel（x86_64）**：[CellLoom-macOS-x86_64.tar.gz](https://github.com/xiehaosd/CellLoom-Downloads/releases/latest/download/CellLoom-macOS-x86_64.tar.gz)（`144.51 MiB`）
+- **Windows x64**：[CellLoom-Win64.zip](https://github.com/xiehaosd/CellLoom-Downloads/releases/latest/download/CellLoom-Win64.zip)（`138.29 MiB`）
+- **macOS Apple Silicon（M1/M2/M3/M4）**：[CellLoom-macOS-arm64.tar.gz](https://github.com/xiehaosd/CellLoom-Downloads/releases/latest/download/CellLoom-macOS-arm64.tar.gz)（`135.00 MiB`）
+- **macOS Intel（x86_64）**：[CellLoom-macOS-x86_64.tar.gz](https://github.com/xiehaosd/CellLoom-Downloads/releases/latest/download/CellLoom-macOS-x86_64.tar.gz)（`144.52 MiB`）
 
 也可前往[发布页](https://github.com/xiehaosd/CellLoom-Downloads/releases/latest)展开 Assets 下载对应压缩包与 `SHA256SUMS.txt`。核对哈希不一致时请勿运行。
 
@@ -20,9 +20,9 @@ Get-FileHash .\CellLoom-Win64.zip -Algorithm SHA256
 ```bash
 shasum -a 256 CellLoom-macOS-*.tar.gz
 tar -xzf CellLoom-macOS-arm64.tar.gz   # Intel 改为 x86_64
-xattr -dr com.apple.quarantine CellLoom-V3.6.0
+xattr -dr com.apple.quarantine CellLoom-V3.7.0
 ```
-进入 `CellLoom-V3.6.0` 双击 **`CellLoom.command`** 启动（因未做 Apple 公证签名，上面 `xattr` 命令仅需首次执行一次）。退出时按 `Ctrl+C` 或双击 **`CellLoom-Stop.command`** 输入 `Y` 安全退出。
+进入 `CellLoom-V3.7.0` 双击 **`CellLoom.command`** 启动（因未做 Apple 公证签名，上面 `xattr` 命令仅需首次执行一次）。退出时按 `Ctrl+C` 或双击 **`CellLoom-Stop.command`** 输入 `Y` 安全退出。
 
 程序在本机启动服务并用浏览器打开工作台，无需另装 Python、Node.js 或数据库。默认端口 `8765` 若已占用，会自动选择空闲端口（也可通过 `CELLLOOM_PORT` 指定），请以控制台显示的网址为准。macOS 支持除蓝电原生 `.cex` 直读（依赖 Windows 闭源组件）外的全部功能。
 
